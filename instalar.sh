@@ -18,7 +18,7 @@ elif command -v zypper &> /dev/null; then
     sudo zypper install -y python3 python3-pip fastfetch
 fi
 
-# 2. Cria um ambiente isolado (venv) para evitar erros de sistema
+# 2. Cria um ambiente isolado (venv)
 APP_DIR="$HOME/.local/share/customize-fast"
 BIN_DIR="$HOME/.local/bin"
 mkdir -p "$APP_DIR" "$BIN_DIR"
@@ -28,8 +28,10 @@ python3 -m venv "$APP_DIR/venv"
 "$APP_DIR/venv/bin/pip" install --upgrade pip -q
 "$APP_DIR/venv/bin/pip" install PySide6 Pillow -q
 
-# 3. Copia o programa e cria o comando global apontando pro Python isolado
-curl -fsSL https://githubusercontent.com -o "$APP_DIR/customize-fast.pyz"
+# 3. Baixa o executável direto do seu GitHub
+echo "[*] Baixando Customize Fast..."
+curl -fsSL "https://githubusercontent.com{USUARIO}/Customize-Fast-Linux/main/customize-fast" -o "$APP_DIR/customize-fast.pyz"
+
 cat << WRAPPER > "$BIN_DIR/customize-fast"
 #!/usr/bin/env bash
 exec "$APP_DIR/venv/bin/python" "$APP_DIR/customize-fast.pyz" "\$@"
@@ -37,7 +39,7 @@ WRAPPER
 
 chmod +x "$BIN_DIR/customize-fast"
 
-# 4. Cria atalho no menu de aplicativos (KDE / GNOME / XFCE)
+# 4. Cria atalho no menu de aplicativos
 mkdir -p "$HOME/.local/share/applications"
 cat << DESKTOP > "$HOME/.local/share/applications/customize-fast.desktop"
 [Desktop Entry]
