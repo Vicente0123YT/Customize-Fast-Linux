@@ -7,7 +7,7 @@ Personalizador visual para **Fastfetch** no Linux com interface gráfica (PySide
 Cole este comando no terminal (compatível com Fedora, Ubuntu, Mint, Debian, Arch e openSUSE):
 
 ```bash
-curl -fsSL https://githubusercontent.com -o /tmp/instalar.sh && bash /tmp/instalar.sh
+curl -fsSL https://github.com -o /tmp/instalar.sh && bash /tmp/instalar.sh
 ```
 
 ## Como usar
