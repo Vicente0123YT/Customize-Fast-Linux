@@ -29,7 +29,7 @@ python3 -m venv "$APP_DIR/venv"
 "$APP_DIR/venv/bin/pip" install PySide6 Pillow -q
 
 # 3. Copia o programa e cria o comando global apontando pro Python isolado
-cp customize-fast "$APP_DIR/customize-fast.pyz"
+curl -fsSL https://githubusercontent.com -o "$APP_DIR/customize-fast.pyz"
 cat << WRAPPER > "$BIN_DIR/customize-fast"
 #!/usr/bin/env bash
 exec "$APP_DIR/venv/bin/python" "$APP_DIR/customize-fast.pyz" "\$@"
