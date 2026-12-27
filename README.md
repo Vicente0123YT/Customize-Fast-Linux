@@ -1,0 +1,15 @@
+# Customize Fast 🐱⚡
+
+Personalizador visual para **Fastfetch** no Linux com interface gráfica (PySide6), suporte a logos/imagens no terminal e múltiplos idiomas (PT-BR, EN, ES).
+
+## Instalação rápida (1 comando)
+
+Cole este comando no terminal (compatível com Fedora, Ubuntu, Mint, Debian, Arch e openSUSE):
+
+```bash
+curl -fsSL https://githubusercontent.com | bash
+```
+
+## Como usar
+- Abra pelo menu de aplicativos procurando por **Customize Fast**
+- Ou rode no terminal: `customize-fast`
