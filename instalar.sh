@@ -30,7 +30,7 @@ python3 -m venv "$APP_DIR/venv"
 
 # 3. Baixa o executável direto do seu GitHub
 echo "[*] Baixando Customize Fast..."
-curl -fsSL "https://githubusercontent.com/Customize-Fast-Linux/main/customize-fast" -o "$APP_DIR/customize-fast.pyz"
+curl -fsSL "/github.com//github.com/Vicente0123YT/Customize-Fast-Linux/main/customize-fast" -o "$APP_DIR/customize-fast.pyz"
 
 cat << WRAPPER > "$BIN_DIR/customize-fast"
 #!/usr/bin/env bash
