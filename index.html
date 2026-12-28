@@ -43,6 +43,15 @@
       <option value="es">Español</option>
     </select>
   </div>
+  <div style="display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:12px;">
+    <span id="lbl-lang" style="font-size:0.9rem;color:#a9b1d6;">🌐 Qual sua língua?</span>
+    <select onchange="setLang(this.value)" style="background:#1a1d2d;color:#fff;border:1px solid #414868;padding:6px 12px;border-radius:8px;font-weight:600;cursor:pointer;">
+      <option value="pt">Português (BR)</option>
+      <option value="en">English</option>
+      <option value="zh">中文 (简体)</option>
+      <option value="es">Español</option>
+    </select>
+  </div>
   <header>
     <span class="badge">GNU/Linux • BusyBox • musl • Wayland & X11</span>
     <h1>Customize Fast ⚡</h1>
@@ -72,15 +81,15 @@
 
   <div class="grid">
     <div class="card">
-      <h3>🖥️ Modo Gráfico (GUI)</h3>
+      <h3 id="c1t">🖥️ Modo Gráfico (GUI)</h3>
       <p>Interface em PySide6 com preview ao vivo, bordas customizadas, seleção de imagens e idiomas (PT-BR, EN, ES). Basta rodar <code>customize-fast</code>.</p>
     </div>
     <div class="card">
-      <h3>📟 Modo Terminal / BusyBox</h3>
+      <h3 id="c2t">📟 Modo Terminal / BusyBox</h3>
       <p>Em sistemas minimalistas, servidores ou musl/BusyBox sem ambiente gráfico, o instalador ativa automaticamente o modo interativo <code>customize-fast --cli</code>.</p>
     </div>
     <div class="card">
-      <h3>🖼️ Imagens & GIFs</h3>
+      <h3 id="c3t">🖼️ Imagens & GIFs</h3>
       <p>Suporte nativo a logos personalizadas nos terminais <b>Kitty</b>, <b>Ptyxis</b>, <b>Ghostty</b>, <b>WezTerm</b> e <b>Konsole</b>.</p>
     </div>
   </div>
@@ -104,15 +113,15 @@
       <p style="max-width: 600px; margin: 0 auto 1.5rem;">Espaço dedicado aos inscritos e criadores de rice Linux! Compartilhe suas configurações do Customize Fast, tire dúvidas sobre terminais (Kitty, Ptyxis, Ghostty) e envie sugestões para as próximas atualizações.</p>
       <div class="grid" style="text-align: left; margin-top: 1.5rem;">
         <div class="card" style="margin-bottom: 0;">
-          <h3>🎨 Showcase de Rices</h3>
+          <h3 id="s1t">🎨 Showcase de Rices</h3>
           <p>Mostre como ficou o seu terminal personalizado com o Customize Fast e inspire outros usuários.</p>
         </div>
         <div class="card" style="margin-bottom: 0;">
-          <h3>🛠️ Suporte & Distros</h3>
+          <h3 id="s2t">🛠️ Suporte & Distros</h3>
           <p>Ajuda rápida para rodar em Ubuntu, Fedora, Arch, Alpine/BusyBox e sistemas minimalistas.</p>
         </div>
         <div class="card" style="margin-bottom: 0;">
-          <h3>🚀 Ideias & Updates</h3>
+          <h3 id="s3t">🚀 Ideias & Updates</h3>
           <p>Sugira novos estilos de bordas, ícones e funções diretamente para os próximos vídeos do canal.</p>
         </div>
       </div>
@@ -182,6 +191,21 @@ function setLang(k) {
   document.querySelector("header p").innerText = t.sub;
   document.querySelector("#page-home h3").innerText = t.h;
   document.querySelector(".copy-btn").innerText = t.c;
+}
+
+const tr = {
+  pt: { l:"🌐 Qual sua língua?", sub:"Personalize seu Fastfetch com interface gráfica, bordas arredondadas e imagens no terminal.", h:"1. Escolha o seu sistema Linux", c:"Copiar", c1:"🖥️ Modo Gráfico (GUI)", c2:"📟 Modo Terminal / BusyBox", c3:"🖼️ Imagens & GIFs", s1:"🎨 Showcase de Rices", s2:"🛠️ Suporte & Distros", s3:"🚀 Ideias & Updates" },
+  en: { l:"🌐 Choose your language:", sub:"Customize your Fastfetch with a GUI, rounded borders, and terminal images.", h:"1. Choose your Linux system", c:"Copy", c1:"🖥️ Graphical Mode (GUI)", c2:"📟 Terminal / BusyBox Mode", c3:"🖼️ Images & GIFs", s1:"🎨 Rice Showcase", s2:"🛠️ Support & Distros", s3:"🚀 Ideas & Updates" },
+  zh: { l:"🌐 选择您的语言：", sub:"使用图形界面、圆角边框和终端图片自定义您的 Fastfetch。", h:"1. 选择您的 Linux 系统", c:"复制", c1:"🖥️ 图形界面 (GUI)", c2:"📟 终端 / BusyBox 模式", c3:"🖼️ 图片与 GIF", s1:"🎨 桌面美化展示", s2:"🛠️ 支持与发行版", s3:"🚀 创意与更新" },
+  es: { l:"🌐 ¿Cuál es tu idioma?", sub:"Personaliza tu Fastfetch con interfaz gráfica, bordes redondeados e imágenes en la terminal.", h:"1. Elige tu sistema Linux", c:"Copiar", c1:"🖥️ Modo Gráfico (GUI)", c2:"📟 Modo Terminal / BusyBox", c3:"🖼️ Imágenes y GIFs", s1:"🎨 Galería de Rices", s2:"🛠️ Soporte y Distros", s3:"🚀 Ideas y Novedades" }
+};
+function setLang(k) {
+  const x = tr[k];
+  document.getElementById("lbl-lang").innerText = x.l;
+  document.querySelector("header p").innerText = x.sub;
+  document.querySelector("#page-home h3").innerText = x.h;
+  document.querySelector(".copy-btn").innerText = x.c;
+  ["c1","c2","c3","s1","s2","s3"].forEach(id => { const el = document.getElementById(id+"t"); if(el) el.innerText = x[id]; });
 }
 </script>
 </body>
