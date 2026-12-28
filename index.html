@@ -34,6 +34,15 @@
 </head>
 <body>
 <div class="container">
+  <div style="display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:12px;">
+    <span id="lbl-lang" style="font-size:0.9rem;color:#a9b1d6;">🌐 Qual sua língua?</span>
+    <select onchange="setLang(this.value)" style="background:#1a1d2d;color:#fff;border:1px solid #414868;padding:6px 12px;border-radius:8px;font-weight:600;cursor:pointer;">
+      <option value="pt">Português (BR)</option>
+      <option value="en">English</option>
+      <option value="zh">中文 (简体)</option>
+      <option value="es">Español</option>
+    </select>
+  </div>
   <header>
     <span class="badge">GNU/Linux • BusyBox • musl • Wayland & X11</span>
     <h1>Customize Fast ⚡</h1>
@@ -42,7 +51,7 @@
   </header>
   <nav class="main-nav">
     <button class="nav-btn active" onclick="showPage('home', this)">Início & Instalação</button>
-    <button class="nav-btn" onclick="showPage('guild', this)">Guild 🛡️⚡</button>
+    <button class="nav-btn" onclick="showPage('guild', this)">Passo a Passo 📋</button>
   </nav>
   <div id="page-home">
 
@@ -91,7 +100,7 @@
   <div id="page-guild" style="display: none;">
     <div class="guild-banner">
       <span class="badge">Comunidade Oficial • Linux Rice & Customização</span>
-      <h2 style="color: #fff; margin: 1rem 0 0.5rem;">Bem-vindo à Guild 🛡️⚡</h2>
+      <h2 style="color: #fff; margin: 1rem 0 0.5rem;">Bem-vindo à Passo a Passo 📋</h2>
       <p style="max-width: 600px; margin: 0 auto 1.5rem;">Espaço dedicado aos inscritos e criadores de rice Linux! Compartilhe suas configurações do Customize Fast, tire dúvidas sobre terminais (Kitty, Ptyxis, Ghostty) e envie sugestões para as próximas atualizações.</p>
       <div class="grid" style="text-align: left; margin-top: 1.5rem;">
         <div class="card" style="margin-bottom: 0;">
@@ -109,13 +118,13 @@
       </div>
       <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem;">
         <a class="guild-btn" href="https://youtube.com" target="_blank">Canal no YouTube</a>
-        <a class="guild-btn" style="background: #9ece6a;" href="https://github.com" target="_blank">Fórum / Discussions no GitHub</a>
+        <a class="guild-btn" style="background: #9ece6a;" href="https://youtube.com" target="_blank">Inscreva-se no Canal</a>
       </div>
     </div>
   </div>
 
   <footer>
-    Criado por <a href="https://youtube.com" target="_blank">@Cat_Linux-x4e</a> • Código aberto no <a href="https://github.com" target="_blank">GitHub</a>
+    Criado por <a href="https://youtube.com" target="_blank">@Cat_Linux-x4e</a> • Código aberto no <a href="https://youtube.com" target="_blank">GitHub</a>
   </footer>
 </div>
 
@@ -160,6 +169,20 @@ function showPage(pageId, btn) {
   btn.classList.add("active");
 }
 
+
+const tr = {
+  pt: { l: "🌐 Qual sua língua?", sub: "Personalize seu Fastfetch com interface gráfica, bordas arredondadas, imagens/GIFs no terminal e suporte a sistemas minimalistas.", h: "1. Escolha o seu sistema Linux", c: "Copiar" },
+  en: { l: "🌐 Choose your language:", sub: "Customize your Fastfetch with a GUI, rounded borders, terminal images/GIFs, and support for minimalist Linux systems.", h: "1. Choose your Linux system", c: "Copy" },
+  zh: { l: "🌐 选择您的语言：", sub: "使用图形界面、圆角边框、终端图片/GIF 自定义您的 Fastfetch，并支持极简 Linux 系统。", h: "1. 选择您的 Linux 系统", c: "复制" },
+  es: { l: "🌐 ¿Cuál es tu idioma?", sub: "Personaliza tu Fastfetch con interfaz gráfica, bordes redondeados, imágenes/GIFs en la terminal y soporte para sistemas minimalistas.", h: "1. Elige tu sistema Linux", c: "Copiar" }
+};
+function setLang(k) {
+  const t = tr[k];
+  document.getElementById("lbl-lang").innerText = t.l;
+  document.querySelector("header p").innerText = t.sub;
+  document.querySelector("#page-home h3").innerText = t.h;
+  document.querySelector(".copy-btn").innerText = t.c;
+}
 </script>
 </body>
 </html>
