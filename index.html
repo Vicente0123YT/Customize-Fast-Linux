@@ -22,6 +22,14 @@
   h3 { color: #fff; margin-top: 0; }
   footer { text-align: center; color: var(--muted); margin-top: 3rem; font-size: 0.9rem; }
   a { color: var(--accent); text-decoration: none; }
+
+  .main-nav { display: flex; justify-content: center; gap: 0.75rem; margin-bottom: 2rem; }
+  .nav-btn { background: #1a1d2d; color: #c0caf5; border: 1px solid #414868; padding: 10px 22px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.95rem; transition: 0.2s; }
+  .nav-btn.active { background: #7aa2f7; color: #0f111a; border-color: #7aa2f7; }
+  .guild-banner { background: linear-gradient(135deg, #1f2335 0%, #24283b 100%); border: 1px solid #7aa2f7; border-radius: 14px; padding: 2rem; text-align: center; }
+  .guild-btn { display: inline-block; background: #7aa2f7; color: #0f111a; padding: 12px 24px; border-radius: 10px; font-weight: 800; margin-top: 1rem; transition: 0.2s; }
+  .guild-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
 </style>
 </head>
 <body>
@@ -32,6 +40,11 @@
     <p>Personalize seu Fastfetch com interface gráfica, bordas arredondadas, imagens/GIFs no terminal e suporte a sistemas minimalistas.</p>
     <img src="preview.jpg" alt="Customize Fast Preview" style="max-width: 100%; max-height: 460px; border-radius: 14px; border: 1px solid #414868; margin-top: 1.5rem; box-shadow: 0 12px 32px rgba(0,0,0,0.45);">
   </header>
+  <nav class="main-nav">
+    <button class="nav-btn active" onclick="showPage('home', this)">Início & Instalação</button>
+    <button class="nav-btn" onclick="showPage('guild', this)">Guild 🛡️⚡</button>
+  </nav>
+  <div id="page-home">
 
   <div class="card">
     <h3>1. Escolha o seu sistema Linux</h3>
@@ -73,6 +86,34 @@
     </ul>
   </div>
 
+    </div>
+
+  <div id="page-guild" style="display: none;">
+    <div class="guild-banner">
+      <span class="badge">Comunidade Oficial • Linux Rice & Customização</span>
+      <h2 style="color: #fff; margin: 1rem 0 0.5rem;">Bem-vindo à Guild 🛡️⚡</h2>
+      <p style="max-width: 600px; margin: 0 auto 1.5rem;">Espaço dedicado aos inscritos e criadores de rice Linux! Compartilhe suas configurações do Customize Fast, tire dúvidas sobre terminais (Kitty, Ptyxis, Ghostty) e envie sugestões para as próximas atualizações.</p>
+      <div class="grid" style="text-align: left; margin-top: 1.5rem;">
+        <div class="card" style="margin-bottom: 0;">
+          <h3>🎨 Showcase de Rices</h3>
+          <p>Mostre como ficou o seu terminal personalizado com o Customize Fast e inspire outros usuários.</p>
+        </div>
+        <div class="card" style="margin-bottom: 0;">
+          <h3>🛠️ Suporte & Distros</h3>
+          <p>Ajuda rápida para rodar em Ubuntu, Fedora, Arch, Alpine/BusyBox e sistemas minimalistas.</p>
+        </div>
+        <div class="card" style="margin-bottom: 0;">
+          <h3>🚀 Ideias & Updates</h3>
+          <p>Sugira novos estilos de bordas, ícones e funções diretamente para os próximos vídeos do canal.</p>
+        </div>
+      </div>
+      <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem;">
+        <a class="guild-btn" href="https://youtube.com" target="_blank">Canal no YouTube</a>
+        <a class="guild-btn" style="background: #9ece6a;" href="https://github.com" target="_blank">Fórum / Discussions no GitHub</a>
+      </div>
+    </div>
+  </div>
+
   <footer>
     Criado por <a href="https://youtube.com" target="_blank">@Cat_Linux-x4e</a> • Código aberto no <a href="https://github.com" target="_blank">GitHub</a>
   </footer>
@@ -111,6 +152,14 @@ function copiar() {
   btn.innerText = "Copiado!";
   setTimeout(() => btn.innerText = "Copiar", 2000);
 }
+
+function showPage(pageId, btn) {
+  document.getElementById("page-home").style.display = pageId === "home" ? "block" : "none";
+  document.getElementById("page-guild").style.display = pageId === "guild" ? "block" : "none";
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+}
+
 </script>
 </body>
 </html>
