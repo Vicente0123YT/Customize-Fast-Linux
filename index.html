@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customize Fast — Personalizador Universal de Fastfetch</title>
+<style>
+  :root { --bg: #0f111a; --card: #1a1d2d; --accent: #7aa2f7; --green: #9ece6a; --text: #c0caf5; --muted: #565f89; }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg); color: var(--text); margin: 0; padding: 2rem 1rem; line-height: 1.6; }
+  .container { max-width: 860px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 2.5rem; }
+  h1 { font-size: 2.4rem; margin-bottom: 0.5rem; color: #fff; }
+  .badge { background: #24283b; color: var(--accent); padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; border: 1px solid #414868; }
+  .card { background: var(--card); border: 1px solid #292e42; border-radius: 14px; padding: 1.5rem; margin-bottom: 1.5rem; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+  .tab { background: #24283b; color: var(--text); border: 1px solid #414868; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+  .tab.active { background: var(--accent); color: #0f111a; border-color: var(--accent); }
+  .cmd-box { background: #090a0f; border: 1px solid #292e42; border-radius: 10px; padding: 1rem; font-family: monospace; font-size: 0.92rem; overflow-x: auto; display: flex; justify-content: space-between; align-items: center; gap: 1rem; color: var(--green); }
+  .copy-btn { background: var(--accent); color: #0f111a; border: none; padding: 8px 14px; border-radius: 6px; font-weight: bold; cursor: pointer; white-space: nowrap; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  h3 { color: #fff; margin-top: 0; }
+  footer { text-align: center; color: var(--muted); margin-top: 3rem; font-size: 0.9rem; }
+  a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <span class="badge">GNU/Linux • BusyBox • musl • Wayland & X11</span>
+    <h1>Customize Fast 🐱⚡</h1>
+    <p>Personalize seu Fastfetch com interface gráfica, bordas arredondadas, imagens/GIFs no terminal e suporte a sistemas minimalistas.</p>
+  </header>
+
+  <div class="card">
+    <h3>1. Escolha o seu sistema Linux</h3>
+    <div class="tabs">
+      <button class="tab active" onclick="setDistro('ubuntu', this)">Ubuntu / Debian / Mint</button>
+      <button class="tab" onclick="setDistro('fedora', this)">Fedora / RHEL</button>
+      <button class="tab" onclick="setDistro('arch', this)">Arch / CachyOS</button>
+      <button class="tab" onclick="setDistro('busybox', this)">Alpine / BusyBox / Genérico</button>
+    </div>
+    <p id="distro-desc">Compatível com Ubuntu 22.04+, 24.04+, 26.10, Debian e Linux Mint (já instala libs gráficas do Wayland/X11).</p>
+    <div class="cmd-box">
+      <code id="cmd-text">wget -qO /tmp/instalar.sh https://raw.githubusercontent.com/Vicente0123YT/Customize-Fast-Linux/main/instalar.sh && sh /tmp/instalar.sh</code>
+      <button class="copy-btn" onclick="copiar()">Copiar</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>🖥️ Modo Gráfico (GUI)</h3>
+      <p>Interface em PySide6 com preview ao vivo, bordas customizadas, seleção de imagens e idiomas (PT-BR, EN, ES). Basta rodar <code>customize-fast</code>.</p>
+    </div>
+    <div class="card">
+      <h3>📟 Modo Terminal / BusyBox</h3>
+      <p>Em sistemas minimalistas, servidores ou musl/BusyBox sem ambiente gráfico, o instalador ativa automaticamente o modo interativo <code>customize-fast --cli</code>.</p>
+    </div>
+    <div class="card">
+      <h3>🖼️ Imagens & GIFs</h3>
+      <p>Suporte nativo a logos personalizadas nos terminais <b>Kitty</b>, <b>Ptyxis</b>, <b>Ghostty</b>, <b>WezTerm</b> e <b>Konsole</b>.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>2. Comandos Úteis</h3>
+    <ul>
+      <li><b>Abrir o programa:</b> <code>customize-fast</code></li>
+      <li><b>Abrir direto no terminal (sem GUI):</b> <code>customize-fast --cli</code></li>
+      <li><b>Aplicar configuração salva:</b> <code>customize-fast --show</code></li>
+      <li><b>Desinstalar tudo:</b> <code>rm -rf ~/.local/share/customize-fast ~/.local/bin/customize-fast ~/.config/customize-fast</code></li>
+    </ul>
+  </div>
+
+  <footer>
+    Criado por <a href="https://youtube.com" target="_blank">@Cat_Linux-x4e</a> • Código aberto no <a href="https://github.com" target="_blank">GitHub</a>
+  </footer>
+</div>
+
+<script>
+const cmds = {
+  ubuntu: {
+    desc: "Compatível com Ubuntu, Debian, Pop!_OS e Linux Mint (usa wget nativo, sem precisar de curl antes).",
+    cmd: "wget -qO /tmp/instalar.sh https://raw.githubusercontent.com/Vicente0123YT/Customize-Fast-Linux/main/instalar.sh && sh /tmp/instalar.sh"
+  },
+  fedora: {
+    desc: "Compatível com Fedora Workstation, KDE Plasma Spin e derivados RPM.",
+    cmd: "curl -fsSL https://raw.githubusercontent.com/Vicente0123YT/Customize-Fast-Linux/main/instalar.sh -o /tmp/instalar.sh && sh /tmp/instalar.sh"
+  },
+  arch: {
+    desc: "Compatível com Arch Linux, CachyOS, EndeavourOS e Manjaro.",
+    cmd: "curl -fsSL https://raw.githubusercontent.com/Vicente0123YT/Customize-Fast-Linux/main/instalar.sh -o /tmp/instalar.sh && sh /tmp/instalar.sh"
+  },
+  busybox: {
+    desc: "Para Alpine Linux, Void, Puppy Linux, BusyBox (ash/sh) e qualquer Linux genérico (usa Python/wget/curl e ativa modo CLI se não houver GUI).",
+    cmd: "wget -qO /tmp/instalar.sh https://raw.githubusercontent.com/Vicente0123YT/Customize-Fast-Linux/main/instalar.sh && sh /tmp/instalar.sh"
+  }
+};
+
+function setDistro(key, btn) {
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("distro-desc").innerText = cmds[key].desc;
+  document.getElementById("cmd-text").innerText = cmds[key].cmd;
+}
+
+function copiar() {
+  navigator.clipboard.writeText(document.getElementById("cmd-text").innerText);
+  const btn = document.querySelector(".copy-btn");
+  btn.innerText = "Copiado!";
+  setTimeout(() => btn.innerText = "Copiar", 2000);
+}
+</script>
+</body>
+</html>
